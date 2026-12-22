@@ -1,0 +1,1035 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Descubre Japón: Tradición y Vanguardia — Versión 2</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Noto Serif JP & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            serif: ['"Noto Serif JP"', 'serif'],
+          },
+          colors: {
+            torii: {
+              DEFAULT: '#E03C31',
+              hover: '#C42B21',
+              soft: '#FDF2F1',
+              border: '#F7D3D0',
+            },
+            charcoal: {
+              heading: '#1E2022',
+              body: '#3B3F44',
+              muted: '#686D76',
+            },
+            surface: {
+              base: '#FFFFFF',
+              soft: '#F9F9FB',
+            }
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-surface-base text-charcoal-body font-sans antialiased selection:bg-torii selection:text-white">
+
+  <!-- BARRA DE NAVEGACIÓN MINIMALISTA -->
+  <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-gray-200/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-20">
+        <!-- Emblema Torii + Título -->
+        <a href="#portada" class="flex items-center gap-3.5 group">
+          <div class="w-10 h-10 rounded-xl bg-torii text-white flex items-center justify-center shadow-sm group-hover:bg-torii-hover transition-colors">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M2.5 5c5.5 1.8 13.5 1.8 19 0" />
+              <path d="M5 9.5h14" />
+              <path d="M7.5 6v14" />
+              <path d="M16.5 6v14" />
+              <path d="M12 5.5v4" />
+            </svg>
+          </div>
+          <div>
+            <span class="font-serif font-bold text-base sm:text-lg text-charcoal-heading tracking-tight block leading-none">
+              Descubre Japón
+            </span>
+            <span class="text-[11px] font-semibold uppercase tracking-[0.16em] text-torii mt-1 block">
+              Tradición y Vanguardia · V2
+            </span>
+          </div>
+        </a>
+
+        <!-- Navegación Desktop -->
+        <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-charcoal-body">
+          <a href="#destino" class="hover:text-torii transition-colors">Destino</a>
+          <a href="#lugares" class="hover:text-torii transition-colors">Lugares</a>
+          <a href="#gastronomia" class="hover:text-torii transition-colors">Gastronomía</a>
+          <a href="#cultura" class="hover:text-torii transition-colors">Cultura</a>
+          <a href="#ruta-10-dias" class="hover:text-torii transition-colors">Ruta 10 Días</a>
+          <a href="#practica" class="hover:text-torii transition-colors">Guía & Etiqueta</a>
+          <a href="#faq" class="hover:text-torii transition-colors">FAQ</a>
+        </nav>
+
+        <!-- Botón CTA y Menú Móvil -->
+        <div class="flex items-center gap-3">
+          <a href="#ruta-10-dias" class="hidden sm:inline-flex items-center justify-center px-5 py-2.5 rounded-xl bg-torii hover:bg-torii-hover text-white text-sm font-semibold shadow-sm transition-all">
+            Ver ruta 10 días
+          </a>
+          <button id="btn-mobile-menu" type="button" aria-label="Abrir navegación" class="lg:hidden p-2.5 rounded-xl border border-gray-200 text-charcoal-heading hover:bg-surface-soft focus:outline-none">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Menú Móvil Desplegable -->
+    <div id="mobile-drawer" class="hidden lg:hidden bg-white border-t border-gray-100 px-4 pt-3 pb-6 space-y-1.5 shadow-lg">
+      <a href="#destino" class="drawer-link block px-3.5 py-2.5 rounded-xl text-sm font-medium text-charcoal-heading hover:bg-torii-soft hover:text-torii">Presentación del destino</a>
+      <a href="#lugares" class="drawer-link block px-3.5 py-2.5 rounded-xl text-sm font-medium text-charcoal-heading hover:bg-torii-soft hover:text-torii">Lugares de interés</a>
+      <a href="#gastronomia" class="drawer-link block px-3.5 py-2.5 rounded-xl text-sm font-medium text-charcoal-heading hover:bg-torii-soft hover:text-torii">Gastronomía japonesa</a>
+      <a href="#cultura" class="drawer-link block px-3.5 py-2.5 rounded-xl text-sm font-medium text-charcoal-heading hover:bg-torii-soft hover:text-torii">Cultura y tradiciones</a>
+      <a href="#ruta-10-dias" class="drawer-link block px-3.5 py-2.5 rounded-xl text-sm font-medium text-charcoal-heading hover:bg-torii-soft hover:text-torii">Ruta recomendada de 10 días</a>
+      <a href="#practica" class="drawer-link block px-3.5 py-2.5 rounded-xl text-sm font-medium text-charcoal-heading hover:bg-torii-soft hover:text-torii">Información práctica y etiqueta</a>
+      <a href="#faq" class="drawer-link block px-3.5 py-2.5 rounded-xl text-sm font-medium text-charcoal-heading hover:bg-torii-soft hover:text-torii">Preguntas frecuentes (FAQ)</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. PORTADA PANORÁMICA (Monte Fuji al amanecer con Sakura y Pagoda Chureito) -->
+    <section id="portada" class="relative bg-white pt-8 pb-16 sm:pt-12 sm:pb-24">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="relative rounded-3xl overflow-hidden shadow-xl border border-gray-200/70 bg-gradient-to-br from-amber-50 via-rose-50 to-slate-900">
+          <!-- Fotografía panorámica con respaldo gráfico SVG/CSS -->
+          <div class="relative h-[520px] sm:h-[600px] lg:h-[640px] w-full">
+            <img
+              src="https://images.unsplash.com/photo-1528164344705-47542687000d?auto=format&fit=crop&w=1920&q=85"
+              onerror="this.style.display='none'; document.getElementById('fuji-svg-fallback').classList.remove('hidden');"
+              alt="Monte Fuji al amanecer con cerezos en flor sakura y la pagoda Chureito a la izquierda"
+              class="w-full h-full object-cover object-center"
+            />
+            <!-- Respaldo artístico SVG si falla la red -->
+            <div id="fuji-svg-fallback" class="hidden absolute inset-0 bg-gradient-to-b from-amber-100 via-rose-100 to-slate-200 flex items-end justify-center">
+              <svg viewBox="0 0 1200 500" class="w-full h-full object-cover" preserveAspectRatio="xMidYMid slice">
+                <circle cx="880" cy="140" r="75" fill="#FDE68A" opacity="0.85" />
+                <polygon points="350,480 680,140 1020,480" fill="#334155" />
+                <polygon points="680,140 605,218 640,212 675,232 712,210 755,220" fill="#FFFFFF" />
+                <rect x="160" y="180" width="44" height="280" fill="#E03C31" rx="4" />
+                <polygon points="120,210 244,210 182,175" fill="#1E2022" />
+                <polygon points="130,260 234,260 182,225" fill="#1E2022" />
+                <circle cx="950" cy="180" r="110" fill="#FBCFE8" opacity="0.75" />
+                <circle cx="1040" cy="230" r="90" fill="#F9A8D4" opacity="0.7" />
+              </svg>
+            </div>
+            <!-- Degradado editorial para legibilidad impecable -->
+            <div class="absolute inset-0 bg-gradient-to-r from-[#1E2022]/90 via-[#1E2022]/60 to-transparent"></div>
+          </div>
+
+          <!-- Contenido superpuesto en Portada -->
+          <div class="absolute inset-0 flex items-center">
+            <div class="px-6 sm:px-12 lg:px-16 max-w-3xl text-white">
+              <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/15 backdrop-blur-md border border-white/25 text-xs sm:text-sm font-semibold tracking-wide mb-6">
+                <span class="w-2.5 h-2.5 rounded-full bg-torii"></span>
+                Asia Oriental · Edición Rediseñada
+              </div>
+
+              <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.12] text-white">
+                Descubre Japón: <span class="text-rose-200">Tradición</span> y Vanguardia
+              </h1>
+
+              <p class="mt-5 text-base sm:text-lg lg:text-xl text-gray-100 leading-relaxed max-w-2xl">
+                Desde el amanecer dorado frente al Monte Fuji entre cerezos en flor hasta los neones vibrantes de Shibuya. Una guía editorial diseñada para saborear cada instante del país del sol naciente.
+              </p>
+
+              <div class="mt-8 flex flex-col sm:flex-row gap-4">
+                <a href="#ruta-10-dias" class="inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-xl bg-torii hover:bg-torii-hover text-white font-semibold text-base shadow-lg transition-all">
+                  Explorar ruta de 10 días
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                  </svg>
+                </a>
+                <a href="#lugares" class="inline-flex items-center justify-center px-7 py-4 rounded-xl bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/30 text-white font-semibold text-base transition-all">
+                  Lugares imprescindibles
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRESENTACIÓN DEL DESTINO + POSTALES EN MOVIMIENTO (Tokio moderno y Kioto tradicional) -->
+    <section id="destino" class="py-16 sm:py-24 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Bloque narrativo -->
+        <div class="grid lg:grid-cols-12 gap-12 items-start">
+          <div class="lg:col-span-5">
+            <div class="inline-flex items-center gap-2 text-torii font-bold text-xs uppercase tracking-[0.18em] mb-3">
+              <span class="w-8 h-0.5 bg-torii"></span>
+              Presentación del Destino
+            </div>
+            <h2 class="font-serif text-3xl sm:text-4xl font-bold text-charcoal-heading leading-tight">
+              Dos mundos en perfecta armonía en Asia Oriental
+            </h2>
+          </div>
+
+          <div class="lg:col-span-7 space-y-5 text-base sm:text-lg text-charcoal-body leading-relaxed">
+            <p>
+              Ubicado en <strong>Asia Oriental</strong>, frente a las costas del océano Pacífico, Japón es un archipiélago volcánico formado por miles de islas donde cada estación transforma el paisaje con precisión poética.
+            </p>
+            <p>
+              Su mayor magnetismo reside en el contraste natural entre pasado y futuro: en una misma jornada puedes caminar en silencio por santuarios milenarios rodeados de cedros gigantes y cenar bajo las pantallas futuristas de metrópolis que nunca duermen, conectado siempre por trenes bala de puntualidad absoluta.
+            </p>
+          </div>
+        </div>
+
+        <!-- Postales en Movimiento: Vídeo 1 (Tokio moderno) y Vídeo 2 (Kioto tradicional) -->
+        <div class="mt-16 pt-14 border-t border-gray-100">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-4">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-widest text-torii">Atmósferas Cinematográficas</span>
+              <h3 class="font-serif text-2xl sm:text-3xl font-bold text-charcoal-heading mt-1">
+                Dos caras de un mismo viaje
+              </h3>
+            </div>
+            <p class="text-sm text-charcoal-muted max-w-md">
+              Pulsa sobre cada escena para alternar su ambiente visual en tiempo real.
+            </p>
+          </div>
+
+          <div class="grid md:grid-cols-2 gap-8">
+            <!-- Escena 1: Tokio moderno (Shibuya de noche) -->
+            <div class="group relative rounded-3xl overflow-hidden border border-gray-200/80 shadow-sm bg-charcoal-heading">
+              <div class="relative h-72 sm:h-80 overflow-hidden">
+                <img
+                  src="https://images.unsplash.com/photo-1542051841857-5f90071e7989?auto=format&fit=crop&w=1200&q=85"
+                  onerror="this.onerror=null;this.src='https://placehold.co/1200x700/1E2022/FFFFFF?text=Tokio+Moderno+Shibuya+Noche';"
+                  alt="Vista nocturna del cruce de Shibuya en Tokio con neones reflejados"
+                  class="scene-media w-full h-full object-cover scale-100 transition-transform duration-[4000ms] ease-out group-hover:scale-110"
+                />
+                <div class="absolute inset-0 bg-gradient-to-t from-[#1E2022]/90 via-[#1E2022]/25 to-transparent"></div>
+                <span class="absolute top-4 left-4 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-torii text-white text-xs font-bold shadow-sm">
+                  <span class="w-2 h-2 rounded-full bg-white animate-ping"></span>
+                  Escena 01 · Tokio Moderno
+                </span>
+              </div>
+              <div class="p-6 sm:p-7 bg-white">
+                <h4 class="font-serif text-xl font-bold text-charcoal-heading">Cruce de Shibuya bajo los neones</h4>
+                <p class="mt-2 text-sm text-charcoal-body leading-relaxed">
+                  Pantallas luminosas reflejándose sobre el asfalto tras una lluvia ligera mientras miles de peatones cruzan al unísono en el corazón eléctrico de Tokio.
+                </p>
+              </div>
+            </div>
+
+            <!-- Escena 2: Kioto tradicional (Gion al anochecer) -->
+            <div class="group relative rounded-3xl overflow-hidden border border-gray-200/80 shadow-sm bg-charcoal-heading">
+              <div class="relative h-72 sm:h-80 overflow-hidden">
+                <img
+                  src="https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=1200&q=85"
+                  onerror="this.onerror=null;this.src='https://placehold.co/1200x700/1E2022/FFFFFF?text=Kioto+Tradicional+Gion+Anochecer';"
+                  alt="Calle tradicional japonesa iluminada al anochecer en Kioto"
+                  class="scene-media w-full h-full object-cover scale-100 transition-transform duration-[4000ms] ease-out group-hover:scale-110"
+                />
+                <div class="absolute inset-0 bg-gradient-to-t from-[#1E2022]/90 via-[#1E2022]/25 to-transparent"></div>
+                <span class="absolute top-4 left-4 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-charcoal-heading/90 text-white text-xs font-bold shadow-sm border border-white/20">
+                  <span class="w-2 h-2 rounded-full bg-torii"></span>
+                  Escena 02 · Kioto Tradicional
+                </span>
+              </div>
+              <div class="p-6 sm:p-7 bg-white">
+                <h4 class="font-serif text-xl font-bold text-charcoal-heading">Paseo nocturno por el barrio de Gion</h4>
+                <p class="mt-2 text-sm text-charcoal-body leading-relaxed">
+                  Calles empedradas iluminadas por farolillos de papel cálidos que bañan las fachadas de madera de las casas tradicionales <span class="italic">machiya</span> al caer la tarde.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. LUGARES DE INTERÉS (Diseño limpio, amplio espaciado y acentos bermellón V2.1) -->
+    <section id="lugares" class="py-20 sm:py-28 bg-surface-soft border-y border-gray-200/70">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl mx-auto text-center mb-16">
+          <span class="inline-block px-4 py-1.5 rounded-full bg-torii-soft border border-torii-border text-torii text-xs font-bold uppercase tracking-widest mb-4">
+            Iconos del Archipiélago
+          </span>
+          <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-charcoal-heading">
+            Lugares de interés imprescindibles
+          </h2>
+          <p class="mt-4 text-base sm:text-lg text-charcoal-body">
+            Cuatro enclaves esenciales seleccionados por su valor histórico, paisajístico y arquitectónico.
+          </p>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-9 lg:gap-11">
+          <!-- Tarjeta 1: Monte Fuji -->
+          <article class="group bg-white rounded-3xl overflow-hidden border border-gray-200/80 shadow-sm hover:shadow-xl hover:border-torii/40 transition-all duration-300 flex flex-col">
+            <div class="relative h-72 overflow-hidden">
+              <img
+                src="https://images.unsplash.com/photo-1570459027562-4a916cc6113f?auto=format&fit=crop&w=1100&q=85"
+                onerror="this.onerror=null;this.src='https://placehold.co/1100x700/1E2022/FFFFFF?text=Monte+Fuji';"
+                alt="Monte Fuji nevado reflejado en el lago Kawaguchiko"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+              />
+              <span class="absolute top-5 left-5 px-4 py-1.5 rounded-full bg-white/95 backdrop-blur-sm text-charcoal-heading text-xs font-bold shadow-sm flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-torii"></span>
+                Región de los Cinco Lagos
+              </span>
+            </div>
+            <div class="p-8 sm:p-9 flex-1 flex flex-col justify-between">
+              <div>
+                <h3 class="font-serif text-2xl font-bold text-charcoal-heading group-hover:text-torii transition-colors">
+                  Monte Fuji
+                </h3>
+                <p class="mt-3.5 text-charcoal-body leading-relaxed">
+                  Con sus 3.776 metros de altitud, este volcán sagrado de cono simétrico es el emblema natural y espiritual de Japón. Contemplarlo al alba desde el lago Kawaguchiko o la pagoda Chureito regala una de las estampas más memorables de Asia.
+                </p>
+              </div>
+              <div class="mt-7 pt-5 border-t border-gray-100 flex items-center justify-between text-xs font-bold uppercase tracking-wider">
+                <span class="text-charcoal-muted">Patrimonio Mundial UNESCO</span>
+                <span class="text-torii">3.776 m</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Tarjeta 2: Pabellón Dorado Kinkaku-ji -->
+          <article class="group bg-white rounded-3xl overflow-hidden border border-gray-200/80 shadow-sm hover:shadow-xl hover:border-torii/40 transition-all duration-300 flex flex-col">
+            <div class="relative h-72 overflow-hidden">
+              <img
+                src="https://images.unsplash.com/photo-1545569341-9eb8b30979d9?auto=format&fit=crop&w=1100&q=85"
+                onerror="this.onerror=null;this.src='https://placehold.co/1100x700/1E2022/FFFFFF?text=Pabellon+Dorado+Kinkaku-ji';"
+                alt="Pabellón Dorado Kinkaku-ji reflejado en el estanque de Kioto"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+              />
+              <span class="absolute top-5 left-5 px-4 py-1.5 rounded-full bg-white/95 backdrop-blur-sm text-charcoal-heading text-xs font-bold shadow-sm flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-torii"></span>
+                Norte de Kioto
+              </span>
+            </div>
+            <div class="p-8 sm:p-9 flex-1 flex flex-col justify-between">
+              <div>
+                <h3 class="font-serif text-2xl font-bold text-charcoal-heading group-hover:text-torii transition-colors">
+                  Pabellón Dorado Kinkaku-ji
+                </h3>
+                <p class="mt-3.5 text-charcoal-body leading-relaxed">
+                  Recubierto de auténtico pan de oro en sus plantas superiores, este pabellón zen del siglo XIV se refleja con nitidez sobre el estanque Kyoko-chi («Estanque Espejo»), rodeado de pinos moldeados y jardines de musgo.
+                </p>
+              </div>
+              <div class="mt-7 pt-5 border-t border-gray-100 flex items-center justify-between text-xs font-bold uppercase tracking-wider">
+                <span class="text-charcoal-muted">Templo Zen Rokuon-ji</span>
+                <span class="text-torii">Kioto</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Tarjeta 3: Cruce de Shibuya -->
+          <article class="group bg-white rounded-3xl overflow-hidden border border-gray-200/80 shadow-sm hover:shadow-xl hover:border-torii/40 transition-all duration-300 flex flex-col">
+            <div class="relative h-72 overflow-hidden">
+              <img
+                src="https://images.unsplash.com/photo-1503899036084-c55cdd92da26?auto=format&fit=crop&w=1100&q=85"
+                onerror="this.onerror=null;this.src='https://placehold.co/1100x700/1E2022/FFFFFF?text=Cruce+de+Shibuya';"
+                alt="Cruce peatonal de Shibuya en Tokio"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+              />
+              <span class="absolute top-5 left-5 px-4 py-1.5 rounded-full bg-white/95 backdrop-blur-sm text-charcoal-heading text-xs font-bold shadow-sm flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-torii"></span>
+                Corazón de Tokio
+              </span>
+            </div>
+            <div class="p-8 sm:p-9 flex-1 flex flex-col justify-between">
+              <div>
+                <h3 class="font-serif text-2xl font-bold text-charcoal-heading group-hover:text-torii transition-colors">
+                  Cruce de Shibuya
+                </h3>
+                <p class="mt-3.5 text-charcoal-body leading-relaxed">
+                  El paso peatonal más icónico del planeta. En cada cambio de semáforo, hasta 3.000 personas atraviesan la intersección en perfecta sincronía rodeadas de rascacielos futuristas, pantallas gigantes y moda urbana.
+                </p>
+              </div>
+              <div class="mt-7 pt-5 border-t border-gray-100 flex items-center justify-between text-xs font-bold uppercase tracking-wider">
+                <span class="text-charcoal-muted">Mirador Shibuya Sky</span>
+                <span class="text-torii">Tokio</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Tarjeta 4: Santuario Fushimi Inari -->
+          <article class="group bg-white rounded-3xl overflow-hidden border border-gray-200/80 shadow-sm hover:shadow-xl hover:border-torii/40 transition-all duration-300 flex flex-col">
+            <div class="relative h-72 overflow-hidden">
+              <img
+                src="https://images.unsplash.com/photo-1478436127897-769e1b3f0f36?auto=format&fit=crop&w=1100&q=85"
+                onerror="this.onerror=null;this.src='https://placehold.co/1100x700/E03C31/FFFFFF?text=Santuario+Fushimi+Inari';"
+                alt="Túnel de arcos torii bermellones del santuario Fushimi Inari al atardecer"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+              />
+              <span class="absolute top-5 left-5 px-4 py-1.5 rounded-full bg-torii text-white text-xs font-bold shadow-sm flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-white"></span>
+                Arcos Torii Bermellones
+              </span>
+            </div>
+            <div class="p-8 sm:p-9 flex-1 flex flex-col justify-between">
+              <div>
+                <h3 class="font-serif text-2xl font-bold text-charcoal-heading group-hover:text-torii transition-colors">
+                  Santuario Fushimi Inari
+                </h3>
+                <p class="mt-3.5 text-charcoal-body leading-relaxed">
+                  Un túnel sagrado compuesto por más de diez mil arcos <span class="italic">torii</span> de color bermellón intenso que ascienden entre los bosques del monte Inari, creando un juego hipnótico de luces y sombras al atardecer.
+                </p>
+              </div>
+              <div class="mt-7 pt-5 border-t border-gray-100 flex items-center justify-between text-xs font-bold uppercase tracking-wider">
+                <span class="text-charcoal-muted">Santuario Sintoísta Principal</span>
+                <span class="text-torii">Kioto</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. GASTRONOMÍA JAPONESA (Ampliada con ingredientes principales V2.3) -->
+    <section id="gastronomia" class="py-20 sm:py-28 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl mb-16">
+          <span class="inline-block px-4 py-1.5 rounded-full bg-torii-soft border border-torii-border text-torii text-xs font-bold uppercase tracking-widest mb-4">
+            Cocina Tradicional Washoku
+          </span>
+          <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-charcoal-heading">
+            Gastronomía japonesa e ingredientes esenciales
+          </h2>
+          <p class="mt-4 text-base sm:text-lg text-charcoal-body">
+            Conoce la composición auténtica de los cuatro platos imprescindibles que definen la cultura culinaria de Japón.
+          </p>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
+          <!-- Plato 1: Sushi artesanal -->
+          <div class="rounded-3xl bg-surface-soft border border-gray-200/80 overflow-hidden flex flex-col hover:border-torii/50 hover:shadow-lg transition-all">
+            <div class="h-52 overflow-hidden">
+              <img
+                src="https://images.unsplash.com/photo-1579871494447-9811cf80d66c?auto=format&fit=crop&w=900&q=85"
+                onerror="this.onerror=null;this.src='https://placehold.co/900x600/1E2022/FFFFFF?text=Sushi+Artesanal';"
+                alt="Piezas de sushi nigiri artesanal"
+                class="w-full h-full object-cover"
+              />
+            </div>
+            <div class="p-6 sm:p-7 flex-1 flex flex-col">
+              <span class="text-xs font-bold uppercase tracking-wider text-torii">Precisión & Frescura</span>
+              <h3 class="font-serif text-xl font-bold text-charcoal-heading mt-1">Sushi artesanal</h3>
+              <p class="mt-2.5 text-sm text-charcoal-body leading-relaxed">
+                Bocados moldeados a mano donde cada corte de pescado realza el sabor limpio del mar.
+              </p>
+              <div class="mt-5 pt-4 border-t border-gray-200/80">
+                <p class="text-xs font-bold uppercase tracking-wider text-charcoal-heading mb-2.5">Ingredientes principales:</p>
+                <ul class="text-xs text-charcoal-body space-y-2">
+                  <li class="flex items-start gap-2"><span class="w-1.5 h-1.5 rounded-full bg-torii mt-1.5 shrink-0"></span>Arroz japonés de grano corto sazonado con vinagre de arroz (<span class="italic">shari</span>)</li>
+                  <li class="flex items-start gap-2"><span class="w-1.5 h-1.5 rounded-full bg-torii mt-1.5 shrink-0"></span>Pescado crudo fresco de temporada (atún rojo, salmón, dorada o langostino)</li>
+                  <li class="flex items-start gap-2"><span class="w-1.5 h-1.5 rounded-full bg-torii mt-1.5 shrink-0"></span>Alga <span class="italic">nori</span> tostada, raíz de wasabi natural y salsa de soja</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Plato 2: Ramen tonkotsu -->
+          <div class="rounded-3xl bg-surface-soft border border-gray-200/80 overflow-hidden flex flex-col hover:border-torii/50 hover:shadow-lg transition-all">
+            <div class="h-52 overflow-hidden">
+              <img
+                src="https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&w=900&q=85"
+                onerror="this.onerror=null;this.src='https://placehold.co/900x600/1E2022/FFFFFF?text=Ramen+Tonkotsu';"
+                alt="Cuenco humeante de ramen tonkotsu con huevo marinado y chashu en barra de madera"
+                class="w-full h-full object-cover"
+              />
+            </div>
+            <div class="p-6 sm:p-7 flex-1 flex flex-col">
+              <span class="text-xs font-bold uppercase tracking-wider text-torii">Izakaya & Umami</span>
+              <h3 class="font-serif text-xl font-bold text-charcoal-heading mt-1">Ramen tonkotsu</h3>
+              <p class="mt-2.5 text-sm text-charcoal-body leading-relaxed">
+                Cuenco humeante de caldo sedoso y profundo, servido tradicionalmente en barras de madera.
+              </p>
+              <div class="mt-5 pt-4 border-t border-gray-200/80">
+                <p class="text-xs font-bold uppercase tracking-wider text-charcoal-heading mb-2.5">Ingredientes principales:</p>
+                <ul class="text-xs text-charcoal-body space-y-2">
+                  <li class="flex items-start gap-2"><span class="w-1.5 h-1.5 rounded-full bg-torii mt-1.5 shrink-0"></span>Caldo cremoso de huesos de cerdo hervidos a fuego lento durante 12–16 horas</li>
+                  <li class="flex items-start gap-2"><span class="w-1.5 h-1.5 rounded-full bg-torii mt-1.5 shrink-0"></span>Fideos artesanales de trigo y láminas tiernas de cerdo braseado <span class="italic">chashu</span></li>
+                  <li class="flex items-start gap-2"><span class="w-1.5 h-1.5 rounded-full bg-torii mt-1.5 shrink-0"></span>Huevo marinado (<span class="italic">ajitsuke tamago</span>), cebollino fresco, bambú <span class="italic">menma</span> y alga nori</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Plato 3: Okonomiyaki -->
+          <div class="rounded-3xl bg-surface-soft border border-gray-200/80 overflow-hidden flex flex-col hover:border-torii/50 hover:shadow-lg transition-all">
+            <div class="h-52 overflow-hidden">
+              <img
+                src="https://images.unsplash.com/photo-1617093727343-374698b1b08d?auto=format&fit=crop&w=900&q=85"
+                onerror="this.onerror=null;this.src='https://placehold.co/900x600/1E2022/FFFFFF?text=Okonomiyaki';"
+                alt="Okonomiyaki cocinado sobre plancha caliente teppan"
+                class="w-full h-full object-cover"
+              />
+            </div>
+            <div class="p-6 sm:p-7 flex-1 flex flex-col">
+              <span class="text-xs font-bold uppercase tracking-wider text-torii">Plancha Teppan</span>
+              <h3 class="font-serif text-xl font-bold text-charcoal-heading mt-1">Okonomiyaki</h3>
+              <p class="mt-2.5 text-sm text-charcoal-body leading-relaxed">
+                Especialidad emblemática de Osaka cocinada directamente sobre plancha metálica caliente.
+              </p>
+              <div class="mt-5 pt-4 border-t border-gray-200/80">
+                <p class="text-xs font-bold uppercase tracking-wider text-charcoal-heading mb-2.5">Ingredientes principales:</p>
+                <ul class="text-xs text-charcoal-body space-y-2">
+                  <li class="flex items-start gap-2"><span class="w-1.5 h-1.5 rounded-full bg-torii mt-1.5 shrink-0"></span>Masa de harina de trigo, huevo, caldo <span class="italic">dashi</span> y abundante col rallada</li>
+                  <li class="flex items-start gap-2"><span class="w-1.5 h-1.5 rounded-full bg-torii mt-1.5 shrink-0"></span>Tiras de panceta de cerdo o mariscos variados dorados a la plancha</li>
+                  <li class="flex items-start gap-2"><span class="w-1.5 h-1.5 rounded-full bg-torii mt-1.5 shrink-0"></span>Salsa okonomiyaki, mayonesa japonesa, alga <span class="italic">aonori</span> y virutas de bonito (<span class="italic">katsuobushi</span>)</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Plato 4: Takoyaki -->
+          <div class="rounded-3xl bg-surface-soft border border-gray-200/80 overflow-hidden flex flex-col hover:border-torii/50 hover:shadow-lg transition-all">
+            <div class="h-52 overflow-hidden">
+              <img
+                src="https://images.unsplash.com/photo-1519624014191-508652cbd7b5?auto=format&fit=crop&w=900&q=85"
+                onerror="this.onerror=null;this.src='https://placehold.co/900x600/1E2022/FFFFFF?text=Takoyaki';"
+                alt="Esferas de takoyaki recién preparadas"
+                class="w-full h-full object-cover"
+              />
+            </div>
+            <div class="p-6 sm:p-7 flex-1 flex flex-col">
+              <span class="text-xs font-bold uppercase tracking-wider text-torii">Street Food de Osaka</span>
+              <h3 class="font-serif text-xl font-bold text-charcoal-heading mt-1">Takoyaki</h3>
+              <p class="mt-2.5 text-sm text-charcoal-body leading-relaxed">
+                Esferas doradas y cremosas por dentro, imprescindibles en cualquier paseo nocturno por Dotonbori.
+              </p>
+              <div class="mt-5 pt-4 border-t border-gray-200/80">
+                <p class="text-xs font-bold uppercase tracking-wider text-charcoal-heading mb-2.5">Ingredientes principales:</p>
+                <ul class="text-xs text-charcoal-body space-y-2">
+                  <li class="flex items-start gap-2"><span class="w-1.5 h-1.5 rounded-full bg-torii mt-1.5 shrink-0"></span>Masa fluida de harina de trigo, huevo y caldo <span class="italic">dashi</span> horneada en molde esférico</li>
+                  <li class="flex items-start gap-2"><span class="w-1.5 h-1.5 rounded-full bg-torii mt-1.5 shrink-0"></span>Dado de pulpo cocido (<span class="italic">tako</span>), jengibre rojo encurtido (<span class="italic">beni shoga</span>) y cebollino</li>
+                  <li class="flex items-start gap-2"><span class="w-1.5 h-1.5 rounded-full bg-torii mt-1.5 shrink-0"></span>Salsa takoyaki, mayonesa japonesa, alga <span class="italic">aonori</span> y copos <span class="italic">katsuobushi</span></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. CULTURA Y TRADICIONES -->
+    <section id="cultura" class="py-20 sm:py-28 bg-surface-soft border-y border-gray-200/70">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl mx-auto text-center mb-16">
+          <span class="inline-block px-4 py-1.5 rounded-full bg-torii-soft border border-torii-border text-torii text-xs font-bold uppercase tracking-widest mb-4">
+            Espíritu Ancestral
+          </span>
+          <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-charcoal-heading">
+            Cultura y tradiciones japonesas
+          </h2>
+          <p class="mt-4 text-base sm:text-lg text-charcoal-body">
+            Expresiones vivas que conectan la naturaleza, el respeto por el prójimo y la celebración comunitaria.
+          </p>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-8">
+          <!-- Hanami -->
+          <div class="bg-white rounded-3xl p-8 sm:p-9 border border-gray-200/80 shadow-sm hover:border-torii/40 transition-all">
+            <div class="w-12 h-12 rounded-2xl bg-torii-soft text-torii flex items-center justify-center mb-6">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 3c2.5 3.5 5 5.5 8 6-2 3-4.5 4.5-8 4.5S6 12 4 9c3-.5 5.5-2.5 8-6z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 13.5V21" />
+              </svg>
+            </div>
+            <span class="text-xs font-bold uppercase tracking-wider text-torii">Primavera · Sakura</span>
+            <h3 class="font-serif text-2xl font-bold text-charcoal-heading mt-1.5">
+              La floración del cerezo (Hanami)
+            </h3>
+            <p class="mt-3.5 text-charcoal-body leading-relaxed">
+              Entre marzo y abril, el país celebra la apertura de los cerezos (<span class="italic">sakura</span>). Amigos y familias comparten picnics bajo las copas rosadas en parques y riberas para contemplar la belleza efímera de la naturaleza.
+            </p>
+          </div>
+
+          <!-- Ceremonia del té -->
+          <div class="bg-white rounded-3xl p-8 sm:p-9 border border-gray-200/80 shadow-sm hover:border-torii/40 transition-all">
+            <div class="w-12 h-12 rounded-2xl bg-torii-soft text-torii flex items-center justify-center mb-6">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 10h14a1 1 0 011 1v2a7 7 0 01-7 7h-2a7 7 0 01-7-7v-2a1 1 0 011-1z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5c0 1.5 1 2 1 3M14 5c0 1.5 1 2 1 3" />
+              </svg>
+            </div>
+            <span class="text-xs font-bold uppercase tracking-wider text-torii">Filosofía Zen</span>
+            <h3 class="font-serif text-2xl font-bold text-charcoal-heading mt-1.5">
+              La ceremonia del té (Chanoyu)
+            </h3>
+            <p class="mt-3.5 text-charcoal-body leading-relaxed">
+              Ritual coreográfico en torno al té verde <span class="italic">matcha</span> guiado por los principios de armonía, respeto, pureza y tranquilidad. Cada gesto del anfitrión honra el encuentro presente con sus invitados.
+            </p>
+          </div>
+
+          <!-- Festivales Matsuri -->
+          <div class="bg-white rounded-3xl p-8 sm:p-9 border border-gray-200/80 shadow-sm hover:border-torii/40 transition-all">
+            <div class="w-12 h-12 rounded-2xl bg-torii-soft text-torii flex items-center justify-center mb-6">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 2v3M8 5h8l2 5v6l-2 3H8l-2-3v-6l2-5zM12 19v3" />
+              </svg>
+            </div>
+            <span class="text-xs font-bold uppercase tracking-wider text-torii">Celebración Comunitaria</span>
+            <h3 class="font-serif text-2xl font-bold text-charcoal-heading mt-1.5">
+              Los festivales tradicionales Matsuri
+            </h3>
+            <p class="mt-3.5 text-charcoal-body leading-relaxed">
+              Procesiones vibrantes con altares portátiles (<span class="italic">mikoshi</span>), tambores <span class="italic">taiko</span>, farolillos encendidos y kimonos ligeros <span class="italic">yukata</span> que llenan de música y color los barrios de todo Japón.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. RUTA RECOMENDADA DE 10 DÍAS POR JAPÓN (Nueva sección V2.2 con filtro interactivo) -->
+    <section id="ruta-10-dias" class="py-20 sm:py-28 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl mx-auto text-center mb-12">
+          <span class="inline-block px-4 py-1.5 rounded-full bg-torii-soft border border-torii-border text-torii text-xs font-bold uppercase tracking-widest mb-4">
+            Itinerario Paso a Paso
+          </span>
+          <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-charcoal-heading">
+            Ruta recomendada de 10 días por Japón
+          </h2>
+          <p class="mt-4 text-base sm:text-lg text-charcoal-body">
+            Un itinerario equilibrado dividido en cuatro etapas estratégicas para descubrir lo mejor del país sin prisas.
+          </p>
+        </div>
+
+        <!-- Filtros por etapas -->
+        <div class="flex flex-wrap justify-center gap-3 mb-12" role="tablist" aria-label="Filtrar etapas de la ruta de 10 días">
+          <button type="button" data-filter="todas" class="route-tab px-5 py-2.5 rounded-xl text-sm font-semibold bg-torii text-white shadow-sm transition-all">
+            Todas las etapas (10 días)
+          </button>
+          <button type="button" data-filter="etapa-1" class="route-tab px-5 py-2.5 rounded-xl text-sm font-semibold bg-surface-soft text-charcoal-heading border border-gray-200 hover:border-torii hover:text-torii transition-all">
+            Días 1–4 · Tokio
+          </button>
+          <button type="button" data-filter="etapa-2" class="route-tab px-5 py-2.5 rounded-xl text-sm font-semibold bg-surface-soft text-charcoal-heading border border-gray-200 hover:border-torii hover:text-torii transition-all">
+            Día 5 · Fuji y Hakone
+          </button>
+          <button type="button" data-filter="etapa-3" class="route-tab px-5 py-2.5 rounded-xl text-sm font-semibold bg-surface-soft text-charcoal-heading border border-gray-200 hover:border-torii hover:text-torii transition-all">
+            Días 6–8 · Kioto y Nara
+          </button>
+          <button type="button" data-filter="etapa-4" class="route-tab px-5 py-2.5 rounded-xl text-sm font-semibold bg-surface-soft text-charcoal-heading border border-gray-200 hover:border-torii hover:text-torii transition-all">
+            Días 9–10 · Osaka
+          </button>
+        </div>
+
+        <!-- Tarjetas de las 4 etapas -->
+        <div class="grid md:grid-cols-2 gap-8">
+          <!-- Etapa 1: Días 1-4 Tokio -->
+          <div data-route="etapa-1" class="route-card rounded-3xl bg-surface-soft border border-gray-200/80 p-8 sm:p-9 hover:border-torii/40 transition-all">
+            <div class="flex items-center justify-between gap-4 mb-5">
+              <span class="px-4 py-1.5 rounded-full bg-torii text-white text-xs font-bold tracking-wider uppercase">
+                Días 1–4
+              </span>
+              <span class="text-xs font-semibold text-charcoal-muted">4 Noches · Metrópoli</span>
+            </div>
+            <h3 class="font-serif text-2xl font-bold text-charcoal-heading">
+              Tokio: barrios históricos y vanguardia urbana
+            </h3>
+            <p class="mt-3.5 text-charcoal-body text-sm sm:text-base leading-relaxed">
+              Explora el templo milenario <strong>Senso-ji</strong> en Asakusa, cruza la icónica intersección de <strong>Shibuya</strong>, pasea entre bosques sagrados en el santuario <strong>Meiji Jingu</strong> junto a Harajuku y descubre el pulso nocturno de Shinjuku y Akihabara.
+            </p>
+            <div class="mt-6 pt-5 border-t border-gray-200/80 flex flex-wrap gap-2">
+              <span class="px-3 py-1 rounded-lg bg-white border border-gray-200 text-xs font-semibold text-charcoal-heading">Asakusa & Senso-ji</span>
+              <span class="px-3 py-1 rounded-lg bg-white border border-gray-200 text-xs font-semibold text-charcoal-heading">Cruce de Shibuya</span>
+              <span class="px-3 py-1 rounded-lg bg-white border border-gray-200 text-xs font-semibold text-charcoal-heading">Harajuku & Shinjuku</span>
+            </div>
+          </div>
+
+          <!-- Etapa 2: Día 5 Monte Fuji y Hakone -->
+          <div data-route="etapa-2" class="route-card rounded-3xl bg-surface-soft border border-gray-200/80 p-8 sm:p-9 hover:border-torii/40 transition-all">
+            <div class="flex items-center justify-between gap-4 mb-5">
+              <span class="px-4 py-1.5 rounded-full bg-torii text-white text-xs font-bold tracking-wider uppercase">
+                Día 5
+              </span>
+              <span class="text-xs font-semibold text-charcoal-muted">Naturaleza & Onsen</span>
+            </div>
+            <h3 class="font-serif text-2xl font-bold text-charcoal-heading">
+              Monte Fuji y Hakone: vistas sagradas y aguas termales
+            </h3>
+            <p class="mt-3.5 text-charcoal-body text-sm sm:text-base leading-relaxed">
+              Jornada panorámica entre Tokio y Kioto para admirar el <strong>Monte Fuji</strong> desde la <strong>pagoda Chureito</strong> y el <strong>lago Kawaguchiko</strong>, navegar por el lago Ashi en <strong>Hakone</strong> y disfrutar de un baño termal tradicional (<span class="italic">onsen</span>).
+            </p>
+            <div class="mt-6 pt-5 border-t border-gray-200/80 flex flex-wrap gap-2">
+              <span class="px-3 py-1 rounded-lg bg-white border border-gray-200 text-xs font-semibold text-charcoal-heading">Pagoda Chureito</span>
+              <span class="px-3 py-1 rounded-lg bg-white border border-gray-200 text-xs font-semibold text-charcoal-heading">Lago Kawaguchiko</span>
+              <span class="px-3 py-1 rounded-lg bg-white border border-gray-200 text-xs font-semibold text-charcoal-heading">Hakone & Onsen</span>
+            </div>
+          </div>
+
+          <!-- Etapa 3: Días 6-8 Kioto y Nara -->
+          <div data-route="etapa-3" class="route-card rounded-3xl bg-surface-soft border border-gray-200/80 p-8 sm:p-9 hover:border-torii/40 transition-all">
+            <div class="flex items-center justify-between gap-4 mb-5">
+              <span class="px-4 py-1.5 rounded-full bg-torii text-white text-xs font-bold tracking-wider uppercase">
+                Días 6–8
+              </span>
+              <span class="text-xs font-semibold text-charcoal-muted">3 Noches · Capital Imperial</span>
+            </div>
+            <h3 class="font-serif text-2xl font-bold text-charcoal-heading">
+              Kioto y Nara: templos dorados, bambú y ciervos sagrados
+            </h3>
+            <p class="mt-3.5 text-charcoal-body text-sm sm:text-base leading-relaxed">
+              Recorre el <strong>Pabellón Dorado Kinkaku-ji</strong>, los miles de arcos bermellones de <strong>Fushimi Inari</strong>, el <strong>bosque de bambú de Arashiyama</strong> y el barrio histórico de <strong>Gion</strong>. Dedica medio día a <strong>Nara</strong> para visitar el templo <strong>Todai-ji</strong> y sus ciervos en libertad.
+            </p>
+            <div class="mt-6 pt-5 border-t border-gray-200/80 flex flex-wrap gap-2">
+              <span class="px-3 py-1 rounded-lg bg-white border border-gray-200 text-xs font-semibold text-charcoal-heading">Kinkaku-ji & Fushimi Inari</span>
+              <span class="px-3 py-1 rounded-lg bg-white border border-gray-200 text-xs font-semibold text-charcoal-heading">Gion & Arashiyama</span>
+              <span class="px-3 py-1 rounded-lg bg-white border border-gray-200 text-xs font-semibold text-charcoal-heading">Nara & Todai-ji</span>
+            </div>
+          </div>
+
+          <!-- Etapa 4: Días 9-10 Osaka -->
+          <div data-route="etapa-4" class="route-card rounded-3xl bg-surface-soft border border-gray-200/80 p-8 sm:p-9 hover:border-torii/40 transition-all">
+            <div class="flex items-center justify-between gap-4 mb-5">
+              <span class="px-4 py-1.5 rounded-full bg-torii text-white text-xs font-bold tracking-wider uppercase">
+                Días 9–10
+              </span>
+              <span class="text-xs font-semibold text-charcoal-muted">2 Noches · Gastronomía</span>
+            </div>
+            <h3 class="font-serif text-2xl font-bold text-charcoal-heading">
+              Osaka: historia samurái y festín callejero en Dotonbori
+            </h3>
+            <p class="mt-3.5 text-charcoal-body text-sm sm:text-base leading-relaxed">
+              Cierra el itinerario visitando el majestuoso <strong>Castillo de Osaka</strong>, paseando por el barrio tradicional de Shinsekai y saboreando <span class="italic">takoyaki</span> y <span class="italic">okonomiyaki</span> recién hechos bajo los carteles luminosos del canal de <strong>Dotonbori</strong>.
+            </p>
+            <div class="mt-6 pt-5 border-t border-gray-200/80 flex flex-wrap gap-2">
+              <span class="px-3 py-1 rounded-lg bg-white border border-gray-200 text-xs font-semibold text-charcoal-heading">Castillo de Osaka</span>
+              <span class="px-3 py-1 rounded-lg bg-white border border-gray-200 text-xs font-semibold text-charcoal-heading">Canal de Dotonbori</span>
+              <span class="px-3 py-1 rounded-lg bg-white border border-gray-200 text-xs font-semibold text-charcoal-heading">Ruta Culinaria</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. INFORMACIÓN PRÁCTICA + NORMAS ESENCIALES DE ETIQUETA CULTURAL (V1 + V2.3) -->
+    <section id="practica" class="py-20 sm:py-28 bg-surface-soft border-y border-gray-200/70">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl mx-auto text-center mb-16">
+          <span class="inline-block px-4 py-1.5 rounded-full bg-torii-soft border border-torii-border text-torii text-xs font-bold uppercase tracking-widest mb-4">
+            Planificación & Respeto
+          </span>
+          <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-charcoal-heading">
+            Información práctica y etiqueta cultural
+          </h2>
+          <p class="mt-4 text-base sm:text-lg text-charcoal-body">
+            Claves logísticas y normas de cortesía esenciales para disfrutar de Japón con total fluidez.
+          </p>
+        </div>
+
+        <!-- 3 Bloques prácticos base -->
+        <div class="grid md:grid-cols-3 gap-8 mb-14">
+          <!-- Mejor época -->
+          <div class="bg-white rounded-3xl p-8 border border-gray-200/80 shadow-sm">
+            <div class="w-12 h-12 rounded-2xl bg-torii-soft text-torii flex items-center justify-center mb-6">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+              </svg>
+            </div>
+            <h3 class="font-serif text-xl font-bold text-charcoal-heading">Mejor época para viajar</h3>
+            <p class="mt-3 text-sm sm:text-base text-charcoal-body leading-relaxed">
+              La <strong>primavera (marzo a mayo)</strong> ofrece temperaturas suaves y los cerezos en flor (<span class="italic">sakura</span>), mientras que el <strong>otoño (octubre a noviembre)</strong> destaca por sus cielos despejados y el intenso color rojizo de los arces (<span class="italic">momiji</span>).
+            </p>
+          </div>
+
+          <!-- Moneda oficial -->
+          <div class="bg-white rounded-3xl p-8 border border-gray-200/80 shadow-sm">
+            <div class="w-12 h-12 rounded-2xl bg-torii-soft text-torii flex items-center justify-center mb-6 font-serif font-bold text-2xl">
+              ¥
+            </div>
+            <h3 class="font-serif text-xl font-bold text-charcoal-heading">Moneda oficial: Yen japonés</h3>
+            <p class="mt-3 text-sm sm:text-base text-charcoal-body leading-relaxed">
+              La moneda es el <strong>Yen japonés (JPY / ¥)</strong>. Conviene combinar tarjeta bancaria con efectivo en yenes para entradas a templos y mercados, además de activar una <strong>tarjeta transporte IC (Suica o Pasmo)</strong> para pagar metro y compras rápidas.
+            </p>
+          </div>
+
+          <!-- Transporte y Japan Rail Pass -->
+          <div class="bg-white rounded-3xl p-8 border border-gray-200/80 shadow-sm">
+            <div class="w-12 h-12 rounded-2xl bg-torii-soft text-torii flex items-center justify-center mb-6">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8 17l-2 3m10-3l2 3M6 3h12a2 2 0 012 2v10a2 2 0 01-2 2H6a2 2 0 01-2-2V5a2 2 0 012-2zm0 8h12" />
+              </svg>
+            </div>
+            <h3 class="font-serif text-xl font-bold text-charcoal-heading">Transporte y Japan Rail Pass</h3>
+            <p class="mt-3 text-sm sm:text-base text-charcoal-body leading-relaxed">
+              El tren bala <strong>Shinkansen</strong> conecta las principales ciudades con exactitud al segundo. Evalúa el <strong>Japan Rail Pass</strong> si vas a realizar múltiples trayectos largos de ida y vuelta, o compra billetes individuales reservados para la ruta Tokio–Kioto–Osaka.
+            </p>
+          </div>
+        </div>
+
+        <!-- Bloque destacado de Normas Esenciales de Etiqueta Cultural (V2.3) -->
+        <div class="rounded-3xl bg-white border-2 border-torii/25 p-8 sm:p-11 shadow-md">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-7 border-b border-gray-200/80">
+            <div>
+              <span class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-torii">
+                <span class="w-2.5 h-2.5 rounded-full bg-torii"></span>
+                Código de Cortesía Local
+              </span>
+              <h3 class="font-serif text-2xl sm:text-3xl font-bold text-charcoal-heading mt-1.5">
+                Normas esenciales de etiqueta cultural en Japón
+              </h3>
+            </div>
+            <p class="text-sm text-charcoal-muted max-w-md">
+              Tres reglas fundamentales de convivencia que todo viajero debe respetar para integrarse con naturalidad.
+            </p>
+          </div>
+
+          <div class="grid md:grid-cols-3 gap-8 mt-8">
+            <!-- Etiqueta 1 -->
+            <div class="flex items-start gap-4">
+              <span class="w-10 h-10 rounded-xl bg-torii text-white font-bold flex items-center justify-center shrink-0 shadow-sm">
+                1
+              </span>
+              <div>
+                <h4 class="font-bold text-charcoal-heading text-base sm:text-lg">
+                  Quitarse el calzado en templos y ryokan
+                </h4>
+                <p class="mt-2 text-sm text-charcoal-body leading-relaxed">
+                  Retira siempre tus zapatos en el recibidor (<span class="italic">genkan</span>) antes de pisar suelos de madera o esteras de <span class="italic">tatami</span> en templos, hogares y alojamientos tradicionales <span class="italic">ryokan</span>, utilizando las zapatillas facilitadas en la entrada.
+                </p>
+              </div>
+            </div>
+
+            <!-- Etiqueta 2 -->
+            <div class="flex items-start gap-4">
+              <span class="w-10 h-10 rounded-xl bg-torii text-white font-bold flex items-center justify-center shrink-0 shadow-sm">
+                2
+              </span>
+              <div>
+                <h4 class="font-bold text-charcoal-heading text-base sm:text-lg">
+                  Mantener silencio en el tren bala Shinkansen
+                </h4>
+                <p class="mt-2 text-sm text-charcoal-body leading-relaxed">
+                  En el Shinkansen, metros y trenes locales se respeta un ambiente silencioso: configura el móvil en modo silencio, evita hablar por teléfono dentro del vagón y conversa en tono suave con tus acompañantes.
+                </p>
+              </div>
+            </div>
+
+            <!-- Etiqueta 3 -->
+            <div class="flex items-start gap-4">
+              <span class="w-10 h-10 rounded-xl bg-torii text-white font-bold flex items-center justify-center shrink-0 shadow-sm">
+                3
+              </span>
+              <div>
+                <h4 class="font-bold text-charcoal-heading text-base sm:text-lg">
+                  No comer mientras se camina por la calle
+                </h4>
+                <p class="mt-2 text-sm text-charcoal-body leading-relaxed">
+                  Caminar comiendo o bebiendo por la vía pública se considera una falta de educación. Si compras comida callejera o una bebida en máquina expendedora, disfrútala detenido junto al puesto antes de seguir andando.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. PREGUNTAS FRECUENTES (FAQ con acordeón interactivo V2.2) -->
+    <section id="faq" class="py-20 sm:py-28 bg-white">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-14">
+          <span class="inline-block px-4 py-1.5 rounded-full bg-torii-soft border border-torii-border text-torii text-xs font-bold uppercase tracking-widest mb-4">
+            Dudas Habituales
+          </span>
+          <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-charcoal-heading">
+            Preguntas Frecuentes (FAQ)
+          </h2>
+          <p class="mt-4 text-base sm:text-lg text-charcoal-body">
+            Respuestas claras sobre conexión a internet, enchufes, propinas y seguridad durante tu estancia.
+          </p>
+        </div>
+
+        <div class="space-y-4" id="accordion-faq">
+          <!-- Pregunta 1: Internet con eSIM -->
+          <div class="rounded-2xl border border-gray-200 bg-surface-soft overflow-hidden">
+            <button type="button" class="accordion-btn w-full px-6 py-5 text-left flex items-center justify-between gap-4 font-bold text-charcoal-heading text-base sm:text-lg hover:text-torii transition-colors" aria-expanded="true">
+              <span>¿Cómo tener internet en Japón con tarjeta eSIM?</span>
+              <span class="accordion-icon w-8 h-8 rounded-full bg-white border border-gray-200 flex items-center justify-center text-torii shrink-0 transition-transform duration-200 rotate-45">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14M5 12h14" />
+                </svg>
+              </span>
+            </button>
+            <div class="accordion-content px-6 pb-6 text-charcoal-body text-sm sm:text-base leading-relaxed">
+              La alternativa más práctica hoy en día es adquirir una <strong>tarjeta eSIM de datos para Japón</strong> antes de viajar. Se instala escaneando un código QR en tu teléfono compatible en menos de dos minutos y te permite conectarte a redes 4G/5G nada más aterrizar en Tokio u Osaka, manteniendo activo tu número habitual y evitando recoger dispositivos en el aeropuerto.
+            </div>
+          </div>
+
+          <!-- Pregunta 2: Tipo de enchufe eléctrico -->
+          <div class="rounded-2xl border border-gray-200 bg-surface-soft overflow-hidden">
+            <button type="button" class="accordion-btn w-full px-6 py-5 text-left flex items-center justify-between gap-4 font-bold text-charcoal-heading text-base sm:text-lg hover:text-torii transition-colors" aria-expanded="false">
+              <span>¿Qué tipo de enchufe eléctrico se utiliza en Japón?</span>
+              <span class="accordion-icon w-8 h-8 rounded-full bg-white border border-gray-200 flex items-center justify-center text-torii shrink-0 transition-transform duration-200">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14M5 12h14" />
+                </svg>
+              </span>
+            </button>
+            <div class="accordion-content hidden px-6 pb-6 text-charcoal-body text-sm sm:text-base leading-relaxed">
+              Japón emplea enchufes de <strong>Tipo A</strong> (dos clavijas planas paralelas) y <strong>Tipo B</strong> (dos clavijas planas más una toma de tierra redonda), con una corriente eléctrica de <strong>100 voltios</strong>. Si viajas desde España o Latinoamérica con clavijas redondas necesitarás un adaptador universal de clavija plana; los cargadores actuales de teléfonos, cámaras y ordenadores (100–240 V) funcionan sin transformador adicional.
+            </div>
+          </div>
+
+          <!-- Pregunta 3: Política de cero propinas -->
+          <div class="rounded-2xl border border-gray-200 bg-surface-soft overflow-hidden">
+            <button type="button" class="accordion-btn w-full px-6 py-5 text-left flex items-center justify-between gap-4 font-bold text-charcoal-heading text-base sm:text-lg hover:text-torii transition-colors" aria-expanded="false">
+              <span>¿Cómo funciona la política de cero propinas en el país?</span>
+              <span class="accordion-icon w-8 h-8 rounded-full bg-white border border-gray-200 flex items-center justify-center text-torii shrink-0 transition-transform duration-200">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14M5 12h14" />
+                </svg>
+              </span>
+            </button>
+            <div class="accordion-content hidden px-6 pb-6 text-charcoal-body text-sm sm:text-base leading-relaxed">
+              En Japón existe una estricta cultura de <strong>cero propinas</strong>: no debes dejar dinero extra en restaurantes, cafeterías, taxis ni hoteles. El servicio atento y cordial forma parte de la hospitalidad japonesa (<span class="italic">omotenashi</span>) y ya está incluido en el precio. Si dejas monedas en la mesa, el personal probablemente te alcanzará en la puerta para devolvértelas pensando que las olvidaste.
+            </div>
+          </div>
+
+          <!-- Pregunta 4: Seguridad en el país -->
+          <div class="rounded-2xl border border-gray-200 bg-surface-soft overflow-hidden">
+            <button type="button" class="accordion-btn w-full px-6 py-5 text-left flex items-center justify-between gap-4 font-bold text-charcoal-heading text-base sm:text-lg hover:text-torii transition-colors" aria-expanded="false">
+              <span>¿Es seguro viajar por Japón?</span>
+              <span class="accordion-icon w-8 h-8 rounded-full bg-white border border-gray-200 flex items-center justify-center text-torii shrink-0 transition-transform duration-200">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14M5 12h14" />
+                </svg>
+              </span>
+            </button>
+            <div class="accordion-content hidden px-6 pb-6 text-charcoal-body text-sm sm:text-base leading-relaxed">
+              Japón es reconocido internacionalmente como <strong>uno de los países más seguros del mundo</strong> para cualquier tipo de viajero, incluidos quienes viajan solos o con niños. Puedes pasear a cualquier hora por el centro de las grandes ciudades con total tranquilidad y el índice de devolución de objetos extraviados en trenes o estaciones es extraordinariamente alto.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- PIE DE PÁGINA EDITORIAL -->
+  <footer class="bg-surface-soft border-t border-gray-200 text-charcoal-body">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+      <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-8 pb-10 border-b border-gray-200">
+        <div class="flex items-center gap-3.5">
+          <div class="w-10 h-10 rounded-xl bg-torii text-white flex items-center justify-center">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M2.5 5c5.5 1.8 13.5 1.8 19 0" />
+              <path d="M5 9.5h14" />
+              <path d="M7.5 6v14" />
+              <path d="M16.5 6v14" />
+              <path d="M12 5.5v4" />
+            </svg>
+          </div>
+          <div>
+            <p class="font-serif font-bold text-lg text-charcoal-heading leading-none">Descubre Japón: Tradición y Vanguardia</p>
+            <p class="text-xs font-semibold uppercase tracking-widest text-torii mt-1">Versión 2 · Rediseño Estético y Guía Ampliada</p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap gap-6 text-sm font-medium">
+          <a href="#destino" class="hover:text-torii transition-colors">Destino</a>
+          <a href="#lugares" class="hover:text-torii transition-colors">Lugares</a>
+          <a href="#gastronomia" class="hover:text-torii transition-colors">Gastronomía</a>
+          <a href="#ruta-10-dias" class="hover:text-torii transition-colors">Ruta 10 Días</a>
+          <a href="#practica" class="hover:text-torii transition-colors">Etiqueta</a>
+          <a href="#faq" class="hover:text-torii transition-colors">FAQ</a>
+        </div>
+      </div>
+
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-charcoal-muted">
+        <p>© 2026 Descubre Japón: Tradición y Vanguardia (Versión 2).</p>
+        <a href="#portada" class="inline-flex items-center gap-1.5 font-bold text-charcoal-heading hover:text-torii transition-colors">
+          Volver arriba
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7" />
+          </svg>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- JAVASCRIPT INTERACTIVO -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // 1. Menú móvil
+      const btnMenu = document.getElementById('btn-mobile-menu');
+      const drawer = document.getElementById('mobile-drawer');
+      const drawerLinks = document.querySelectorAll('.drawer-link');
+
+      if (btnMenu && drawer) {
+        btnMenu.addEventListener('click', () => {
+          drawer.classList.toggle('hidden');
+        });
+        drawerLinks.forEach(link => {
+          link.addEventListener('click', () => {
+            drawer.classList.add('hidden');
+          });
+        });
+      }
+
+      // 2. Filtro interactivo de etapas en la Ruta de 10 Días
+      const routeTabs = document.querySelectorAll('.route-tab');
+      const routeCards = document.querySelectorAll('.route-card');
+
+      routeTabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+          const targetFilter = tab.getAttribute('data-filter');
+
+          routeTabs.forEach(t => {
+            t.classList.remove('bg-torii', 'text-white', 'shadow-sm');
+            t.classList.add('bg-surface-soft', 'text-charcoal-heading', 'border', 'border-gray-200');
+          });
+          tab.classList.remove('bg-surface-soft', 'text-charcoal-heading', 'border', 'border-gray-200');
+          tab.classList.add('bg-torii', 'text-white', 'shadow-sm');
+
+          routeCards.forEach(card => {
+            const cardRoute = card.getAttribute('data-route');
+            if (targetFilter === 'todas' || cardRoute === targetFilter) {
+              card.classList.remove('hidden');
+            } else {
+              card.classList.add('hidden');
+            }
+          });
+        });
+      });
+
+      // 3. Acordeón de Preguntas Frecuentes (FAQ)
+      const accordionBtns = document.querySelectorAll('.accordion-btn');
+
+      accordionBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const isOpen = btn.getAttribute('aria-expanded') === 'true';
+          const content = btn.nextElementSibling;
+          const icon = btn.querySelector('.accordion-icon');
+
+          accordionBtns.forEach(otherBtn => {
+            if (otherBtn !== btn) {
+              otherBtn.setAttribute('aria-expanded', 'false');
+              otherBtn.nextElementSibling.classList.add('hidden');
+              const otherIcon = otherBtn.querySelector('.accordion-icon');
+              if (otherIcon) otherIcon.classList.remove('rotate-45');
+            }
+          });
+
+          btn.setAttribute('aria-expanded', String(!isOpen));
+          content.classList.toggle('hidden', isOpen);
+          if (icon) {
+            icon.classList.toggle('rotate-45', !isOpen);
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>
